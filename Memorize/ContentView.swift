@@ -9,11 +9,16 @@ import SwiftUI
 
 struct ContentView: View {
     let emojis: Array<String> = ["👻", "🎃", "🕷️", "😈", "💀", "🕸️", "🧙‍♀️", "🙀", "👹", "😱", "☠️", "🍭"]
+    let emojisPeople: Array<String> = ["👮🏽‍♂️", "👷🏼", "💂🏻‍♀️", "🕵️", "👨‍⚕️", "🧑🏼‍🌾", "🧑‍🍳", "🧑‍💻", "🧑‍🔧", "👨🏻‍🔬", "👨‍🚒", "🧑‍🎨"]
+    let emojisAnimals: Array<String> = ["🐔", "🐷", "🦖", "🦧", "🦣", "🦦", "🦥", "🐏", "🦒", "🦓", "🦅", "🦨"]
+    let emojisFruit: Array<String> = ["🍏", "🍎", "🍐", "🍊", "🍋", "🍋‍🟩", "🍌", "🍉", "🍇", "🍓", "🫐", "🍈"]
+    let name = Text("Memorize!").bold().font(.system(size: 35))
     
     @State var cardCount: Int = 4
     
     var body: some View {
         VStack{
+            name
             ScrollView{
                 cards
             }
