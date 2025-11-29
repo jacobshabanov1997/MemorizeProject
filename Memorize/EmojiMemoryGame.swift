@@ -81,5 +81,5 @@ class EmojiMemoryGame: ObservableObject {
         currentTheme = EmojiMemoryGame.themes.randomElement()!
         model = EmojiMemoryGame.createMemoryGame(theme: currentTheme)
     }
-
+       
 }
