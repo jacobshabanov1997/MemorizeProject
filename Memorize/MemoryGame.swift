@@ -77,3 +77,13 @@ extension Array {
         count == 1 ? first : nil
     }   
 }
+
+extension String {
+    var uniqued: String {
+        reduce(into: "") { sofar, element in
+            if !sofar.contains(element) {
+                sofar.append(element)
+            }
+        }
+    }
+}

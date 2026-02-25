@@ -90,9 +90,9 @@ struct CardView: View {
     }
 }
 
-struct EmojiMemoryGameView_Previews: PreviewProvider {
-    static var previews: some View {
-        EmojiMemoryGameView(viewModel: EmojiMemoryGame())
-    }   
-}
+//struct EmojiMemoryGameView_Previews: PreviewProvider {
+//    static var previews: some View {
+//        EmojiMemoryGameView(viewModel: EmojiMemoryGame())
+//    }   
+//}
 

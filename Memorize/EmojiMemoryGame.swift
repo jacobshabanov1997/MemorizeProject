@@ -11,22 +11,13 @@ internal import Combine
 
 class EmojiMemoryGame: ObservableObject {
     
-    private static let themes: [Theme] = [
-        Theme(name: "Haloween", emojis: ["👻", "🎃", "🕷️", "😈", "💀", "🕸️", "🧙‍♀️", "🙀", "👹", "😱", "☠️", "🍭"], numberOfPairsOfCards: 10, color: "orange"),
-        Theme(name: "Animals", emojis: ["🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮"], numberOfPairsOfCards: 8, color: "green"),
-        Theme(name: "Sports", emojis: ["⚽️", "🏀", "🏈", "⚾️", "🎾", "🏐", "🏉", "🎱", "🏓", "🏸", "🏒", "🏑"], numberOfPairsOfCards: 6, color: "red"),
-        Theme(name: "Faces", emojis: ["😀", "😂", "🥰", "😎", "🤔", "😴", "🤯", "😱", "🥳", "😇", "🤩", "😭"], numberOfPairsOfCards: 12, color: "yellow"),
-        Theme(name: "Food", emojis: ["🍎", "🍕", "🍔", "🌮", "🍦", "🍩", "🍪", "🎂", "🍓", "🍇", "🍉", "🍌"], numberOfPairsOfCards: 9, color: "pink"),
-        Theme(name: "Travel", emojis: ["✈️", "🚗", "🚕", "🚙", "🚌", "🚎", "🏎️", "🚓", "🚑", "🚒", "🚐", "🚚"], numberOfPairsOfCards: 7, color: "blue")
-    ]
-    
-    private var currentTheme: Theme
+    private(set) var theme: Theme
     
     @Published private var model: MemoryGame<String>
     
-    init() {
-        currentTheme = EmojiMemoryGame.themes.randomElement()!
-        model = EmojiMemoryGame.createMemoryGame(theme: currentTheme)
+    init(theme: Theme) {
+        self.theme = theme
+        model = EmojiMemoryGame.createMemoryGame(theme: theme)
     }
     
     private static func createMemoryGame(theme: Theme) -> MemoryGame<String> {
@@ -52,19 +43,11 @@ class EmojiMemoryGame: ObservableObject {
     }
     
     var themeName: String {
-        currentTheme.name
+        theme.name
     }
     
     var themeColor: Color {
-        switch currentTheme.color {
-        case "orange": return .orange
-        case "green": return .green
-        case "red": return .red
-        case "yellow": return .yellow
-        case "pink": return .pink
-        case "blue": return .blue
-        default: return .gray
-        }
+        theme.color
     }
     
     // MARK: - Intents
@@ -78,8 +61,7 @@ class EmojiMemoryGame: ObservableObject {
     }
     
     func startNewGame() {
-        currentTheme = EmojiMemoryGame.themes.randomElement()!
-        model = EmojiMemoryGame.createMemoryGame(theme: currentTheme)
+        model = EmojiMemoryGame.createMemoryGame(theme: theme)
     }
        
 }
